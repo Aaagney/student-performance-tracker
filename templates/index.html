@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Students · Student Performance Tracker{% endblock %}
+{% block content %}
+    <h1>Students</h1>
+    <p class="subtitle">All students currently tracked in the system.</p>
+
+    <div class="card">
+        {% if students %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Roll Number</th>
+                        <th>Subjects</th>
+                        <th>Average</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td><span class="badge">{{ student.roll_number }}</span></td>
+                        <td>{{ student.grades|length }}</td>
+                        <td>{{ student.calculate_average() }}</td>
+                        <td style="text-align:right;">
+                            <a class="btn btn-secondary btn-sm" href="{{ url_for('student_detail', roll_number=student.roll_number) }}">View</a>
+                            <a class="btn btn-secondary btn-sm" href="{{ url_for('add_grades', roll_number=student.roll_number) }}">Add Grade</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="empty-state">
+                No students yet. <a href="{{ url_for('add_student') }}">Add your first student</a>.
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

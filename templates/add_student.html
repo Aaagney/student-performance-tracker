@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Add Student · Student Performance Tracker{% endblock %}
+{% block content %}
+    <h1>Add Student</h1>
+    <p class="subtitle">Register a new student in the tracker.</p>
+
+    <div class="card">
+        <form method="POST">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Aditi Sharma" required>
+
+            <label for="roll_number">Roll Number</label>
+            <input type="text" id="roll_number" name="roll_number" placeholder="e.g. R101" required>
+
+            <div class="actions">
+                <button type="submit" class="btn">Add Student</button>
+                <a class="btn btn-secondary" href="{{ url_for('index') }}">Cancel</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

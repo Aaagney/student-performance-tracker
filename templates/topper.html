@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Subject Topper · Student Performance Tracker{% endblock %}
+{% block content %}
+    <h1>Subject-Wise Topper</h1>
+    <p class="subtitle">Find the top-performing student in a particular subject.</p>
+
+    <div class="card">
+        <form method="GET">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject" onchange="this.form.submit()">
+                <option value="">-- Select a subject --</option>
+                {% for subject in subjects %}
+                <option value="{{ subject }}" {% if subject == selected_subject %}selected{% endif %}>{{ subject }}</option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+
+    {% if selected_subject %}
+    <div class="card">
+        {% if result %}
+            {% set student, grade = result %}
+            <p><strong>{{ student.name }}</strong> (<span class="badge">{{ student.roll_number }}</span>) tops <strong>{{ selected_subject }}</strong> with a grade of <strong>{{ grade }}</strong>.</p>
+        {% else %}
+            <div class="empty-state">No grades recorded for "{{ selected_subject }}" yet.</div>
+        {% endif %}
+    </div>
+    {% endif %}
+{% endblock %}

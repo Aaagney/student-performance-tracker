@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }} · Student Performance Tracker{% endblock %}
+{% block content %}
+    <h1>{{ student.name }}</h1>
+    <p class="subtitle">Roll Number: <span class="badge">{{ student.roll_number }}</span></p>
+
+    <div class="card">
+        {% if student.grades %}
+            <table>
+                <thead><tr><th>Subject</th><th>Grade</th></tr></thead>
+                <tbody>
+                    {% for subject, grade in student.grades.items() %}
+                    <tr><td>{{ subject }}</td><td>{{ grade }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p style="margin-top:16px; font-weight:600;">
+                Average Grade: {{ student.calculate_average() }}
+            </p>
+        {% else %}
+            <div class="empty-state">No grades recorded yet.</div>
+        {% endif %}
+    </div>
+
+    <div class="actions">
+        <a class="btn" href="{{ url_for('add_grades', roll_number=student.roll_number) }}">Add / Update Grade</a>
+        <a class="btn btn-secondary" href="{{ url_for('index') }}">Back to Students</a>
+        <form method="POST" action="{{ url_for('delete_student', roll_number=student.roll_number) }}"
+              onsubmit="return confirm('Delete {{ student.name }}? This cannot be undone.');">
+            <button type="submit" class="btn btn-danger">Delete Student</button>
+        </form>
+    </div>
+{% endblock %}

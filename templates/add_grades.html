@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Add Grade · {{ student.name }}{% endblock %}
+{% block content %}
+    <h1>Add Grade</h1>
+    <p class="subtitle">for {{ student.name }} (<span class="badge">{{ student.roll_number }}</span>)</p>
+
+    <div class="card">
+        <form method="POST">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="e.g. Mathematics" required>
+
+            <label for="grade">Grade (0–100)</label>
+            <input type="number" id="grade" name="grade" min="0" max="100" step="0.1" placeholder="e.g. 87" required>
+
+            <div class="actions">
+                <button type="submit" class="btn">Save Grade</button>
+                <a class="btn btn-secondary" href="{{ url_for('student_detail', roll_number=student.roll_number) }}">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    {% if student.grades %}
+    <div class="card">
+        <table>
+            <thead><tr><th>Subject</th><th>Current Grade</th></tr></thead>
+            <tbody>
+                {% for subject, grade in student.grades.items() %}
+                <tr><td>{{ subject }}</td><td>{{ grade }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+{% endblock %}

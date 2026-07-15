@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Performance Tracker{% endblock %}</title>
+    <style>
+        :root {
+            --primary: #2f5d9f;
+            --primary-dark: #234a80;
+            --success: #1e8e5a;
+            --error: #c0392b;
+            --bg: #f4f6f9;
+            --card-bg: #ffffff;
+            --border: #e0e4e9;
+            --text: #263042;
+            --muted: #6b7688;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+        }
+        nav {
+            background: var(--primary);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        nav .brand {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        nav .links a {
+            color: #dbe6fa;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        nav .links a:hover { color: white; }
+        .container {
+            max-width: 900px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+        h1 { font-size: 1.6rem; margin-bottom: 8px; }
+        .subtitle { color: var(--muted); margin-bottom: 24px; }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+        th { color: var(--muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; }
+        tr:last-child td { border-bottom: none; }
+        .btn {
+            display: inline-block;
+            padding: 9px 18px;
+            border-radius: 6px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover { background: var(--primary-dark); }
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        .btn-secondary:hover { background: #eaf0fb; }
+        .btn-danger {
+            background: transparent;
+            color: var(--error);
+            border: 1px solid var(--error);
+        }
+        .btn-danger:hover { background: #fbeceb; }
+        .btn-sm { padding: 5px 12px; font-size: 0.82rem; }
+        form label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 6px;
+            margin-top: 14px;
+        }
+        form input, form select {
+            width: 100%;
+            padding: 9px 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+        .actions { margin-top: 20px; display: flex; gap: 10px; }
+        .flash {
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+        .flash.success { background: #e6f5ee; color: var(--success); border: 1px solid #b9e3cd; }
+        .flash.error { background: #fbeceb; color: var(--error); border: 1px solid #f0c3bf; }
+        .empty-state { color: var(--muted); text-align: center; padding: 40px 0; }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: #eaf0fb;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="brand" href="{{ url_for('index') }}">📊 Student Performance Tracker</a>
+        <div class="links">
+            <a href="{{ url_for('index') }}">Students</a>
+            <a href="{{ url_for('add_student') }}">Add Student</a>
+            <a href="{{ url_for('topper') }}">Subject Topper</a>
+            <a href="{{ url_for('class_average') }}">Class Average</a>
+        </div>
+    </nav>
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

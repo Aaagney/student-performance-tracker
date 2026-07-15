@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Class Average · Student Performance Tracker{% endblock %}
+{% block content %}
+    <h1>Class Average</h1>
+    <p class="subtitle">View the overall class average, or the average for a specific subject.</p>
+
+    <div class="card">
+        <form method="GET">
+            <label for="subject">Subject (leave blank for overall average)</label>
+            <select id="subject" name="subject" onchange="this.form.submit()">
+                <option value="">-- Overall average --</option>
+                {% for subject in subjects %}
+                <option value="{{ subject }}" {% if subject == selected_subject %}selected{% endif %}>{{ subject }}</option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+
+    <div class="card">
+        <p style="font-size:1.1rem;">
+            {% if selected_subject %}
+                Class average for <strong>{{ selected_subject }}</strong>: <strong>{{ avg }}</strong>
+            {% else %}
+                Overall class average: <strong>{{ avg }}</strong>
+            {% endif %}
+        </p>
+    </div>
+{% endblock %}
